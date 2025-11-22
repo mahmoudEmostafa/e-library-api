@@ -1,0 +1,17 @@
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/storage/debugbar
+/storage/logs
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+composer.phar
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+.DS_Store
+_ide_helper.php
+.phpstorm.meta.php
