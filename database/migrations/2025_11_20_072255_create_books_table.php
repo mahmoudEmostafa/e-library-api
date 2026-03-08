@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string("author")->nullable();
             $table->text("description")->nullable();
             $table->string("cover_image")->nullable();
-            
+            $table->unique(['title','author']);
             $table->timestamps();
         });
     }

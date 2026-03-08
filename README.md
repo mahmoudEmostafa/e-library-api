@@ -1,66 +1,365 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+📚 E-Library API
+📖 Project Overview
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+E-Library is a RESTful API built using Laravel that simulates a digital library platform where users can browse, download, review, and comment on books.
 
-## About Laravel
+The system provides a structured backend architecture that demonstrates modern Laravel development practices such as API Resources, Form Requests, Events, Jobs, Middleware, Traits, and Role-Based Access Control.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The project aims to showcase backend engineering skills and the ability to design scalable and maintainable APIs.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+🚀 Features
+Authentication System
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+User Registration
 
-## Learning Laravel
+User Login
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Token-based Authentication
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Social Login with Google
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Change Password
 
-## Laravel Sponsors
+Authentication is implemented using Laravel API tokens to secure endpoints.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Books Management
 
-### Premium Partners
+The system provides full CRUD operations for books.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Features include:
 
-## Contributing
+Create books
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Update books
 
-## Code of Conduct
+Delete books
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Upload book files (PDF)
 
-## Security Vulnerabilities
+Upload book cover images
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Retrieve all books
 
-## License
+View detailed information for a specific book
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Books can belong to multiple categories.
+
+Categories Management
+
+Books are organized using categories.
+
+Features include:
+
+Create categories
+
+Update categories
+
+Delete categories
+
+Assign categories to books
+
+Retrieve books by category
+
+Reviews System
+
+Users can leave reviews for books.
+
+Features:
+
+Add review
+
+View book reviews
+
+Associate reviews with users and books
+
+Comments System
+
+Users can comment on books.
+
+Features:
+
+Create comments
+
+Retrieve comments for a book
+
+Automatic comments count update
+
+The system uses events and background jobs to update comment counters efficiently.
+
+Favorites System
+
+Users can add books to their favorites list.
+
+Features include:
+
+Add book to favorites
+
+Remove book from favorites
+
+Retrieve favorite books list
+
+Favorites functionality is implemented using a reusable Trait.
+
+Download Tracking
+
+The system tracks book downloads to maintain usage statistics.
+
+Each download record contains:
+
+User information
+
+Book information
+
+Download timestamp
+
+👮 Role & Permission System
+
+The system includes role-based access control.
+
+Roles include:
+
+Admin
+
+User
+
+Admins can:
+
+Manage books
+
+Manage categories
+
+Control system data
+
+🧱 Architecture
+
+The project follows the MVC architecture provided by Laravel.
+
+Structure includes:
+
+Controllers
+Models
+API Resources
+Form Requests
+Events
+Listeners
+Jobs
+Middleware
+Traits
+Helpers
+
+This separation ensures maintainability and scalability.
+
+⚙️ Technologies Used
+
+Main technologies used in the project:
+
+PHP
+
+Laravel
+
+MySQL
+
+RESTful APIs
+
+JSON API Responses
+
+Key Laravel features used:
+
+Eloquent ORM
+
+API Resources
+
+Form Request Validation
+
+Middleware
+
+Events & Listeners
+
+Jobs & Queues
+
+Observers
+
+Traits
+
+Helpers
+
+Migrations
+
+Seeders
+
+🧠 Advanced Laravel Concepts Implemented
+API Resources
+
+API Resources are used to format responses consistently.
+
+Examples:
+
+BookResource
+
+UserResource
+
+CommentResource
+
+ReviewResource
+
+Form Requests
+
+Form Requests handle validation logic and keep controllers clean.
+
+Examples:
+
+RegisterUserRequest
+
+LoginUserRequest
+
+StoreBookRequest
+
+UpdateBookRequest
+
+StoreReviewRequest
+
+ChangePasswordRequest
+
+Events and Listeners
+
+Events are used to trigger actions after specific operations.
+
+Example:
+
+When a comment is created:
+
+an event is triggered
+
+a listener logs the activity
+
+a background job updates the book comments count
+
+Jobs & Queues
+
+Jobs are used for background processing.
+
+Example jobs:
+
+UpdateCommentCount
+
+RecalculateBookCommentsCount
+
+This prevents slowing down the main request.
+
+Observers
+
+Observers monitor model events automatically.
+
+Example:
+
+CommentObserver handles logic when comments are created or deleted.
+
+Middleware
+
+Custom middleware protects certain routes.
+
+Example:
+
+AdminMiddleware restricts admin-only endpoints.
+
+Traits
+
+Traits are used to reuse logic across models.
+
+Example:
+
+HasFavourites trait manages favorite books functionality.
+
+🗄 Database Structure
+
+Main tables in the system:
+
+users
+
+books
+
+categories
+
+book_category
+
+reviews
+
+comments
+
+downloads
+
+favourites
+
+personal_access_tokens
+
+roles
+
+permissions
+
+🔗 API Example Endpoints
+Method	Endpoint	Description
+POST	/api/register	Register new user
+POST	/api/login	Login user
+GET	/api/books	Get all books
+GET	/api/books/{id}	Get book details
+POST	/api/books	Create new book
+PUT	/api/books/{id}	Update book
+DELETE	/api/books/{id}	Delete book
+POST	/api/reviews	Add review
+POST	/api/comments	Add comment
+GET	/api/favorites	Get user favorites
+🧪 API Testing
+
+The API can be tested using tools like:
+
+Postman
+
+Insomnia
+
+🛠 Installation
+
+Clone the repository
+
+git clone <repository-url>
+
+Install dependencies
+
+composer install
+
+Copy environment file
+
+cp .env.example .env
+
+Generate application key
+
+php artisan key:generate
+
+Run database migrations
+
+php artisan migrate
+
+Seed the database
+
+php artisan db:seed
+
+Run the application
+
+php artisan serve
+🎯 Project Purpose
+
+The goal of this project is to demonstrate backend development skills using Laravel including:
+
+RESTful API design
+
+scalable architecture
+
+clean code practices
+
+advanced Laravel features
+
+This project can be used as part of a backend developer portfolio.
+
+👨‍💻 Author
+
+Mahmoud Mostafa
+Backend Developer – Laravel

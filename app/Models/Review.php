@@ -21,4 +21,17 @@ public function book()
 {
     return $this->belongsTo(Book::class);
 }
+
+
+public function comments()
+    {
+        return $this->morphMany(Comment::class, 'commentable')
+                    ->latest();
+    }
+
+
+
+
+
+
 }

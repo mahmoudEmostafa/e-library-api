@@ -82,22 +82,17 @@ public function store(StoreBookRequest $request)
 
 }
 
-public function addFavorite(Book $book, Request $request)
+public function addFavorite(Book $book)
 {
-    // تحقق إذا كان الكتاب مضافًا مسبقًا إلى المفضلة
-    $existingFavorite = $request->user()->favourites()->where('book_id', $book->id)->first();
+    $user = current_user();
 
-    if ($existingFavorite) {
+    if ($user->hasBookInFavourites($book)) {
         return response()->json([
             'message' => 'Book is already in favorites.'
         ], 400);
     }
 
-    // إضافة الكتاب إلى المفضلة
-    Favourite::create([
-        'user_id' => $request->user()->id,
-        'book_id' => $book->id
-    ]);
+    $user->addBookToFavourites($book);
 
     return response()->json([
         'message' => 'Book added to favorites successfully.'
@@ -105,34 +100,28 @@ public function addFavorite(Book $book, Request $request)
 }
 
 
-
-public function removeFavorite(Book $book, Request $request)
+public function removeFavorite(Book $book)
 {
-    $user = $request->user();
+    $user = current_user();
 
-    // البحث عن السجل في جدول favourites
-    $favorite = $user->favourites()->where('book_id', $book->id)->first();
-
-    if (!$favorite) {
+    if (! $user->removeBookFromFavourites($book)) {
         return response()->json([
             'message' => 'Book is not in favorites.'
         ], 400);
     }
 
-    // حذف السجل
-    $favorite->delete();
-
     return response()->json([
         'message' => 'Book removed from favorites successfully.'
-    ], 200);
+    ]);
 }
+
 
 
 
 
 public function downloadBook(Book $book)
 {
-    $user = Auth::user();
+    $user = current_user();
 
     // تسجيل التحميل (إذا لم يُسجّل مسبقًا)
     $existingDownload = $user->downloads()->where('book_id', $book->id)->first();
@@ -155,10 +144,10 @@ public function downloadBook(Book $book)
 
 public function addReview(Book $book, StoreReviewRequest $request)
 {
-    $user = $request->user();
-
+    $user = current_user();
+     $data = $request->validated();
     // تحقق إذا قام المستخدم بتقييم هذا الكتاب مسبقًا
-    $existingReview = $user->reviews()->where('book_id', $book->id)->first();
+    $existingReview = $user->reviews()->where('book_id', $book->id)->exists();
 
     if ($existingReview) {
         return response()->json([
@@ -170,8 +159,8 @@ public function addReview(Book $book, StoreReviewRequest $request)
     Review::create([
         'user_id' => $user->id,
         'book_id' => $book->id,
-        'rating' => $request->rating,
-        'review_text' => $request->review_text,
+        'rating' => $data['rating'],
+        'review_text' => $data['review_text'],
     ]);
 
     return response()->json([
@@ -194,20 +183,16 @@ public function update(UpdateBookRequest $request, Book $book)
 
     // تحديث صورة الغلاف (إذا وُجدت)
     if ($request->hasFile('cover_image')) {
-        // حذف الصورة القديمة (إذا وُجدت)
-        if ($book->cover_image) {
-            Storage::disk('public')->delete($book->cover_image);
-        }
-        $data['cover_image'] = $request->file('cover_image')->store('covers', 'public');
-    }
+    delete_public_file($book->cover_image);
+    $data['cover_image'] = $request->file('cover_image')->store('covers', 'public');
+}
 
-    // تحديث ملف PDF (إذا وُجد)
-    if ($request->hasFile('pdf_path')) {
-        if ($book->pdf_path) {
-            Storage::disk('public')->delete($book->pdf_path);
-        }
-        $data['pdf_path'] = $request->file('pdf_path')->store('books', 'public');
-    }
+if ($request->hasFile('pdf_path')) {
+    delete_public_file($book->pdf_path);
+    $data['pdf_path'] = $request->file('pdf_path')->store('books', 'public');
+}
+
+    
 
     $book->update($data);
 
@@ -222,28 +207,16 @@ public function update(UpdateBookRequest $request, Book $book)
 
 public function destroy(Book $book)
 {
-    // التحقق من أن المستخدم هو admin
-    if (auth()->user()->role !== 'admin') {
-        return response()->json([
-            'message' => 'Unauthorized.'
-        ], 403);
-    }
+    delete_public_file($book->cover_image);
+    delete_public_file($book->pdf_path);
 
-    // حذف الملفات المرتبطة
-    if ($book->cover_image) {
-        Storage::disk('public')->delete($book->cover_image);
-    }
-    if ($book->pdf_path) {
-        Storage::disk('public')->delete($book->pdf_path);
-    }
-
-    // حذف الكتاب
     $book->delete();
 
     return response()->json([
         'message' => 'Book deleted successfully.'
     ], 200);
 }
+
 
 
 

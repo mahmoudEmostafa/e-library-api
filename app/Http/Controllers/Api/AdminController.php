@@ -13,11 +13,7 @@ class AdminController extends Controller
 {
     public function getStats()
     {
-        // التحقق من أن المستخدم admin
-        if (auth()->user()->role !== 'admin') {
-            return response()->json(['message' => 'Unauthorized'], 403);
-        }
-
+      
         $totalBooks = Book::count();
         $totalUsers = User::count();
         $totalDownloads = Download::count();

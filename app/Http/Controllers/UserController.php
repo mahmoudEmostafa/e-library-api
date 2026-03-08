@@ -28,14 +28,12 @@ class UserController extends Controller
         'email' => $validatedData['email'],
         'password' => Hash::make($validatedData['password']), // ← تشفير كلمة المرور
     ]);
-
-       return response()->Json(
-            [
-                "message" => "Register Sucessfuly",
-                "User" => $user
-            ],
-            201
-        );
+    $user->assignRole('user');
+    $user->sendEmailVerificationNotification();
+return response()->json([
+        'message' => 'Account created. Verification email sent.'
+    ,"User" => $user], 201);
+               
     }
 
     public function login (LoginUserRequest $request) {
